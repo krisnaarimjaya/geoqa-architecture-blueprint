@@ -1,0 +1,26 @@
+Copyright (c) 2026 GeoQA Suite Architecture Authors. All Rights Reserved.
+
+PROPRIETARY ARCHITECTURE BLUEPRINT LICENSE
+
+Permission is hereby granted to view and read the documents, diagrams, and
+sanitized configuration examples contained in this repository solely for
+personal, educational, or internal technical evaluation purposes.
+
+Without the prior express written permission of the copyright holder, you may
+NOT:
+1. Copy, reproduce, distribute, or republish substantial portions of this
+   repository's architecture specifications, schemas, or documentation for
+   commercial purposes;
+2. Modify, adapt, or create derivative software products or commercial
+   proposals directly based on this repository;
+3. Sell, sublicense, rent, lease, or offer a competing SaaS product built
+   from the designs presented herein.
+
+THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE MATERIAL OR ITS USE.
+
+For commercial licensing, consulting, or white-label deployment inquiries,
+please contact the repository owner.
