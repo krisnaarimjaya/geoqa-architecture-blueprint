@@ -10,7 +10,7 @@
 
 ---
 
-> **Notice:** This public repository contains the **white-labeled architecture blueprint, technical specifications, data models, and security patterns** for **GeoQA Suite**. Production source code, credentials, operational datasets, and agency-specific configurations are maintained strictly in private repositories.
+> **Notice:** This public repository publishes a **vendor-neutral, non-commercial architecture blueprint, technical specification, data model, and security pattern reference** for **GeoQA Suite**. All examples use synthetic datasets (`PKG-NORTHLAND-2026`) and contain no production source code, credentials, or agency-specific operational data.
 
 ---
 
@@ -135,11 +135,10 @@ geoqa-architecture-blueprint/
 
 ---
 
-## Licensing & Commercial Inquiries
+## License & Technical Discussion
 
 Copyright © 2026 **GeoQA Suite Architecture Authors**. All rights reserved. See [`LICENSE`](./LICENSE) for full terms.
 
-This blueprint is published for **architecture review, technical evaluation, and partnership discussion**. For licensing inquiries, custom white-label deployments, or live sandbox demonstrations, please contact:
+This blueprint is published strictly as a **non-commercial architecture reference, technical showcase, and educational resource** on ISO 19157 geospatial quality assurance and client-side GIS design patterns.
 
-- **Email:** `contact@example.com` *(replace with your preferred business email)*
-- **GitHub:** Open an issue or reach out via the repository owner's profile.
+- **Feedback & Technical Discussion:** Please open an issue or start a discussion in this repository.
