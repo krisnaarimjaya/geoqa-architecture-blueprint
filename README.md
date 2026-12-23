@@ -12,6 +12,13 @@
 
 > **Notice:** This public repository publishes a **vendor-neutral, non-commercial architecture blueprint, technical specification, data model, and security pattern reference** for **GeoQA Suite**. All examples use synthetic datasets (`PKG-NORTHLAND-2026`) and contain no production source code, credentials, or agency-specific operational data.
 
+### Try the Interactive Architecture Sandbox (Zero-Backend)
+
+Explore the 6-Pillar QA workflow, Interactive Compliance Matrix (**Rapid Review Mode**), **HTML5 Canvas Client-Side GIS Engine** (2,400 synthetic map sheets + 64×64 spatial grid index), **A4 QA Statement with SHA-256 & SVG QR verification**, and **ISO 19115-3 XML Generator** directly in your browser:
+
+- **Live Sandbox (GitHub Pages):** [Launch GeoQA Suite Interactive Sandbox](https://krisnaarimjaya.github.io/geoqa-architecture-blueprint/demo/) *(available once GitHub Pages is enabled on `main` / root)*
+- **Local Preview:** Open [`demo/index.html`](./demo/index.html) directly in any modern browser (100% static HTML/CSS/JS, zero dependencies, zero backend).
+
 ---
 
 ## Executive Summary
@@ -124,6 +131,11 @@ geoqa-architecture-blueprint/
 ├── config.example.js
 ├── assets/
 │   └── README.md               # Guide for adding anonymized demo screenshots
+├── demo/                       # 100% static client-side Interactive Sandbox (GitHub Pages)
+│   ├── index.html
+│   ├── styles.css
+│   ├── data.js                 # Synthetic PKG-NORTHLAND-2026 dataset + 2,400 map sheets
+│   └── app.js                  # Dashboard, Rapid Review, Canvas GIS, QA Statement & ISO XML
 └── docs/
     ├── 01-executive-overview.md
     ├── 02-iso-19157-qa-framework.md

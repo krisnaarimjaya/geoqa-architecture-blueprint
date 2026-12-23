@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoQA Suite — Interactive Architecture Sandbox</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Public QR Verification Overlay (triggered by ?verify_qa=... or simulate button) -->
+  <div id="publicVerifyView" class="public-verify-screen hidden" role="dialog" aria-modal="true" aria-label="Public QA Statement Verification">
+    <div class="verify-card">
+      <div class="verify-header">
+        <div class="verify-badge">✓ CRYPTOGRAPHICALLY VERIFIED • PUBLIC READ-ONLY VIEW</div>
+        <h1>Aurelia National Mapping Agency</h1>
+        <p>GeoQA Suite — Public Quality Assurance Verification Portal</p>
+      </div>
+      <div id="publicVerifyBody" class="verify-body"></div>
+      <div class="verify-footer">
+        <span class="verify-note">Print controls &amp; internal navigation are disabled in Public Guest mode (2-read verification pattern).</span>
+        <button id="btnClosePublicVerify" class="btn btn-secondary">Return to Interactive Sandbox</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="appShell" class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">GQ</div>
+        <div>
+          <div class="brand-title">GeoQA Suite</div>
+          <div class="brand-sub">ISO 19157 Sandbox</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">6-Pillar QA Workspace</div>
+      <nav class="nav-list" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">◈</span>
+          <span>Executive Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="matrix">
+          <span class="nav-icon">▦</span>
+          <span>Compliance Matrix</span>
+          <span id="navRevisionBadge" class="nav-pill">0</span>
+        </button>
+        <button class="nav-item" data-view="spatial">
+          <span class="nav-icon">⬡</span>
+          <span>Client-Side GIS Engine</span>
+        </button>
+        <button class="nav-item" data-view="supervision">
+          <span class="nav-icon">☰</span>
+          <span>Standards &amp; Supervision</span>
+        </button>
+        <button class="nav-item" data-view="qa">
+          <span class="nav-icon">✓</span>
+          <span>QA Statements &amp; XML</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="pkg-chip">
+          <div class="pkg-chip-label">ACTIVE SYNTHETIC PACKAGE</div>
+          <div class="pkg-chip-code">PKG-NORTHLAND-2026</div>
+          <div class="pkg-chip-meta">Aurelia NMA • GeoCarto Systems Ltd.</div>
+        </div>
+        <a class="back-link" href="../README.md">← Back to Architecture Docs</a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Top Sandbox Banner -->
+      <div class="sandbox-banner">
+        <span><strong>Interactive Architecture Sandbox</strong> — 100% Client-Side • Zero Backend • Synthetic Data Only (<code>PKG-NORTHLAND-2026</code>)</span>
+        <div class="banner-actions">
+          <label class="role-label" for="roleSwitcher">RBAC Role:</label>
+          <select id="roleSwitcher" class="role-select" aria-label="Switch RBAC Role">
+            <option value="AGENCY_QA_ADMIN" selected>Agency QA Admin (Full QE &amp; QA)</option>
+            <option value="CONTRACTOR_OPERATOR">Contractor Operator (Internal QC / Draft)</option>
+            <option value="PUBLIC_GUEST">Public / Guest (Read-Only)</option>
+          </select>
+          <button id="btnResetSandbox" class="btn btn-xs btn-ghost-light" title="Reset all sandbox edits to initial synthetic state">↺ Reset Data</button>
+        </div>
+      </div>
+
+      <!-- Top Header -->
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle" class="page-title">Executive Dashboard &amp; Earned-Value S-Curve</h1>
+          <p id="pageSubtitle" class="page-subtitle">Real-time synthesis of 6-Pillar ISO 19157 Quality Assurance across Northland Province</p>
+        </div>
+        <div class="topbar-meta">
+          <span id="roleBadge" class="status-pill pill-teal">Agency QA Admin</span>
+          <span id="draftCounterPill" class="status-pill pill-amber hidden">0 Isolated Drafts</span>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content">
+        <!-- VIEW 1: Executive Dashboard -->
+        <section id="view-dashboard" class="view active">
+          <div id="kpiGrid" class="kpi-grid"></div>
+
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Earned-Value S-Curve (0% → 50% → 75% → 100%)</h2>
+                  <p class="card-sub">Planned baseline vs. Contractor Internal QC vs. Independent QE Verification</p>
+                </div>
+                <div class="legend-inline">
+                  <span class="leg-item"><i class="dot dot-slate"></i>Planned</span>
+                  <span class="leg-item"><i class="dot dot-blue"></i>Internal QC</span>
+                  <span class="leg-item"><i class="dot dot-teal"></i>Independent QE</span>
+                </div>
+              </div>
+              <div id="sCurveContainer" class="chart-box"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>6-Pillar Lifecycle Readiness</h2>
+                  <p class="card-sub">Live trace from Standards to QA Statement</p>
+                </div>
+              </div>
+              <div id="pillarReadinessList" class="pillar-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Regional Compliance Summary (Matrix-First Aggregation)</h2>
+                <p class="card-sub">Unambiguous status labels aggregated across all active matrix cells — never averaged across themes</p>
+              </div>
+              <button class="btn btn-sm btn-primary" data-jump="matrix">Open Rapid Review Matrix →</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Region</th>
+                    <th>Map Sheets</th>
+                    <th>Overall Matrix Status</th>
+                    <th>CE90 (1:5K)</th>
+                    <th>Lowest Theme OA</th>
+                    <th>QA Outputs Issued</th>
+                  </tr>
+                </thead>
+                <tbody id="regionalSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: Interactive Compliance Matrix & Rapid Review -->
+        <section id="view-matrix" class="view">
+          <div class="card">
+            <div class="card-header wrap">
+              <div>
+                <h2>Interactive Compliance Matrix (Themes × Scales)</h2>
+                <p class="card-sub">Click any cell to launch <strong>Rapid Review Mode</strong> in-place — use <code>←</code> / <code>→</code> / <code>Esc</code> to step through the queue</p>
+              </div>
+              <div class="filter-bar">
+                <select id="matrixRegionFilter" class="input-select" aria-label="Filter by Region"></select>
+                <div id="matrixStatusFilters" class="pill-filter-group"></div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="matrix-table" id="complianceMatrixTable"></table>
+            </div>
+            <div class="matrix-footer-note">
+              <span>Tip: <strong>Draft Isolation</strong> is active — saving a cell as Draft marks it with a dashed amber border without altering official KPI percentages until submitted.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: Client-Side Spatial GIS Engine -->
+        <section id="view-spatial" class="view">
+          <div class="card">
+            <div class="card-header wrap">
+              <div>
+                <h2>Zero-Backend Client-Side GIS Engine (HTML5 Canvas)</h2>
+                <p class="card-sub">2,400 synthetic Northland Province map sheets • Pre-projected Canvas LOD 2 • 64×64 Spatial Grid Index (O(1) hit-test)</p>
+              </div>
+              <div class="gis-toolbar">
+                <button id="btnLodAuto" class="btn btn-xs btn-primary">LOD: Auto</button>
+                <button id="btnLod1" class="btn btn-xs btn-secondary">LOD 1 (Dissolved)</button>
+                <button id="btnLod2" class="btn btn-xs btn-secondary">LOD 2 (Canvas Grid)</button>
+                <button id="btnModePan" class="btn btn-xs btn-primary">✋ Pan</button>
+                <button id="btnModeBox" class="btn btn-xs btn-secondary">▭ Box Select</button>
+                <button id="btnZoomIn" class="btn btn-xs btn-secondary" title="Zoom In">+</button>
+                <button id="btnZoomOut" class="btn btn-xs btn-secondary" title="Zoom Out">−</button>
+                <button id="btnResetView" class="btn btn-xs btn-secondary">Reset View</button>
+              </div>
+            </div>
+
+            <div class="gis-layout">
+              <div class="gis-canvas-wrap">
+                <canvas id="gisCanvas" width="900" height="520"></canvas>
+                <div id="gisTelemetry" class="gis-telemetry">
+                  <span>Sheets: <strong id="telSheets">2,400</strong></span>
+                  <span>Visible: <strong id="telVisible">2,400</strong></span>
+                  <span>Render: <strong id="telRenderMs">0.0 ms</strong></span>
+                  <span>Grid Hit-Test: <strong id="telHitMs">0.00 ms</strong></span>
+                  <span>LOD: <strong id="telLod">LOD 2</strong></span>
+                </div>
+                <div id="gisTooltip" class="gis-tooltip hidden"></div>
+              </div>
+
+              <aside class="gis-inspector">
+                <h3>Sheet &amp; Selection Inspector</h3>
+                <div class="gis-legend">
+                  <div><i class="swatch sw-pass"></i>Compliant</div>
+                  <div><i class="swatch sw-rev"></i>Needs Revision</div>
+                  <div><i class="swatch sw-review"></i>In Review</div>
+                  <div><i class="swatch sw-pend"></i>Pending</div>
+                  <div><i class="swatch sw-sel"></i>Selected</div>
+                </div>
+                <div class="inspector-box">
+                  <div class="inspector-label">Selected Map Sheets</div>
+                  <div id="selectedCountDisplay" class="inspector-big">0</div>
+                  <div id="selectedPreviewList" class="inspector-list">Click a sheet or drag with <strong>Box Select</strong> to inspect map sheets.</div>
+                  <div class="inspector-actions">
+                    <button id="btnClearSelection" class="btn btn-xs btn-secondary">Clear Selection</button>
+                    <button id="btnMarkSelectedPass" class="btn btn-xs btn-primary">Mark Selected Compliant</button>
+                  </div>
+                </div>
+                <div class="inspector-box">
+                  <div class="inspector-label">Hovered Sheet Details</div>
+                  <div id="hoveredSheetMeta" class="inspector-meta">Move cursor over the canvas to test O(1) 64×64 grid lookup.</div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: Standards & Process Supervision (Pillars 1 & 2) -->
+        <section id="view-supervision" class="view">
+          <div class="grid-1-1">
+            <div class="card">
+              <div class="card-header wrap">
+                <div>
+                  <h2>Pillar 1 — Standards &amp; Specifications Repository</h2>
+                  <p class="card-sub">Governing documents cited automatically in QA Statements &amp; ISO 19115-3 XML</p>
+                </div>
+              </div>
+              <div class="filter-bar mb-12">
+                <input id="stdSearchInput" type="search" class="input-text" placeholder="Search title or code..." />
+                <select id="stdCategoryFilter" class="input-select" aria-label="Filter Standard Category">
+                  <option value="ALL">All Categories</option>
+                  <option value="Regulation">Regulation</option>
+                  <option value="ToR">Terms of Reference (ToR)</option>
+                  <option value="Technical Specification">Technical Specification</option>
+                  <option value="DPS">Data Product Specification (DPS)</option>
+                  <option value="SOP">SOP</option>
+                </select>
+              </div>
+              <div id="standardsList" class="stack-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header wrap">
+                <div>
+                  <h2>Pillar 2 — Process Supervision &amp; PICA Tracker</h2>
+                  <p class="card-sub">Field audits, technical monitoring, and Problem Identification &amp; Corrective Action</p>
+                </div>
+              </div>
+              <div id="picaList" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: QA Statements & ISO 19115-3 XML (Pillars 5 & 6) -->
+        <section id="view-qa" class="view">
+          <div class="card">
+            <div class="card-header wrap">
+              <div>
+                <h2>Pillars 5 &amp; 6 — Delivery Outputs (5 Regions × 6 Scales = 30 Outputs)</h2>
+                <p class="card-sub">Granular acceptance gates, A4 QA Statements with SHA-256 + SVG QR verification, and automated ISO 19115-3 XML drafts</p>
+              </div>
+              <div class="filter-bar">
+                <select id="qaRegionFilter" class="input-select" aria-label="Filter QA Region"></select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Delivery ID</th>
+                    <th>Region</th>
+                    <th>Scale</th>
+                    <th>6-Criteria Readiness</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="qaOutputsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Rapid Review Overlay -->
+  <div id="rapidReviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rrTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">RAPID REVIEW MODE • KEYBOARD: ← / → / ESC</div>
+          <h2 id="rrTitle">Hydrography — 1:5,000</h2>
+        </div>
+        <div class="modal-nav-controls">
+          <button id="btnRrPrev" class="btn btn-xs btn-secondary">‹ Previous</button>
+          <span id="rrQueuePos" class="queue-counter">1 / 1</span>
+          <button id="btnRrNext" class="btn btn-xs btn-secondary">Next ›</button>
+          <button id="btnRrClose" class="btn-icon" aria-label="Close modal">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="collapsible-panel">
+          <button id="btnToggleMeta" class="collapsible-trigger" type="button">
+            <span>Deliverable Metadata &amp; Revision Carry-Over History</span>
+            <span id="metaChevron">▾</span>
+          </button>
+          <div id="rrMetaBody" class="collapsible-content"></div>
+        </div>
+
+        <div class="rr-metrics-grid">
+          <div class="metric-card">
+            <h4>Positional Accuracy (ISO 19157 — ICP Calculator)</h4>
+            <div class="inline-inputs">
+              <label>RMSE<sub>r</sub> (m)
+                <input id="rrRmseR" type="number" step="0.01" min="0" />
+              </label>
+              <label>RMSE<sub>z</sub> (m)
+                <input id="rrRmseZ" type="number" step="0.01" min="0" />
+              </label>
+            </div>
+            <div id="rrPositionalSummary" class="calc-output"></div>
+          </div>
+
+          <div class="metric-card">
+            <h4>Thematic Accuracy (Strict Per-Theme OA)</h4>
+            <div class="inline-inputs">
+              <label>Theme Overall Accuracy (%)
+                <input id="rrThemeOa" type="number" step="0.1" min="0" max="100" />
+              </label>
+              <label>Threshold (%)
+                <input id="rrOaThreshold" type="number" disabled value="85" />
+              </label>
+            </div>
+            <div id="rrThematicSummary" class="calc-output"></div>
+          </div>
+        </div>
+
+        <h4 class="section-subhead">ISO 19157 Evaluation Items (Deterministic 1-to-1 Sub-Element Mapping)</h4>
+        <div id="rrChecklist" class="checklist-wrap"></div>
+
+        <div class="rr-decision-row">
+          <label>Decision Status:
+            <select id="rrStatusSelect" class="input-select">
+              <option value="COMPLIANT">Compliant (Passed QE)</option>
+              <option value="REVISION">Needs Revision</option>
+              <option value="IN_REVIEW">In Review</option>
+              <option value="PENDING">Pending</option>
+            </select>
+          </label>
+          <label class="flex-1">Evaluator Notes:
+            <input id="rrNotesInput" type="text" class="input-text" placeholder="Enter verification remarks..." />
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span id="rrRoleWarning" class="text-muted">Changes persist locally in browser storage.</span>
+        <div class="modal-footer-actions">
+          <button id="btnRrSaveDraft" class="btn btn-secondary">Save Isolated Draft</button>
+          <button id="btnRrSubmit" class="btn btn-primary">Submit Official Decision</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: A4 QA Statement Preview -->
+  <div id="qaStatementModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qasModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">PILLAR 6 • VERIFIABLE A4 QA STATEMENT</div>
+          <h2 id="qasModalTitle">Quality Assurance Statement Preview</h2>
+        </div>
+        <div class="modal-nav-controls">
+          <button id="btnSimulateQrScan" class="btn btn-xs btn-teal">Simulate Public QR Scan</button>
+          <button id="btnPrintQas" class="btn btn-xs btn-secondary">Print / Save PDF</button>
+          <button id="btnCloseQas" class="btn-icon" aria-label="Close modal">✕</button>
+        </div>
+      </div>
+      <div class="modal-body bg-slate-subtle">
+        <div id="a4PaperContainer" class="a4-paper"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ISO 19115-3 / ISO 19157-2 XML Draft Preview -->
+  <div id="xmlModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="xmlModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">ISO 19115-3 / ISO 19157-2 AUTOMATED METADATA GENERATOR</div>
+          <h2 id="xmlModalTitle">Draft XML Metadata Catalog &amp; Preview</h2>
+        </div>
+        <div class="modal-nav-controls">
+          <button id="btnDownloadXml" class="btn btn-xs btn-primary">⬇ Download .xml</button>
+          <button id="btnCloseXml" class="btn-icon" aria-label="Close modal">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <h4 class="section-subhead">9 Core Metadata Elements (Parsed Catalog View)</h4>
+        <div id="xmlCatalogGrid" class="xml-catalog-grid"></div>
+        <h4 class="section-subhead mt-16">Generated ISO 19115-3 / ISO 19157-2 XML Source</h4>
+        <pre id="xmlCodePreview" class="code-preview"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
